@@ -1,0 +1,7 @@
+{
+  "name": "raggapaandra",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bunx live-server --port=3000 --no-browser"
+  }
+}

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dejta en bartender på 2'lång 🍻</title>
+  <meta name="description"
+    content="Svara på några snabba frågor och se om det blir en match med bartendern på Andra Långgatan i Göteborg." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [ 'Inter', 'sans-serif' ],
+            display: [ 'Playfair Display', 'serif' ],
+          },
+          colors: {
+            dark: '#0f172a',
+            darker: '#070d1a',
+            neon: {
+              pink: '#ff2d87',
+              purple: '#a855f7',
+              blue: '#38bdf8',
+            },
+          },
+          animation: {
+            'glow-pulse': 'glow-pulse 2s ease-in-out infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'slide-up': 'slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+            'fade-in': 'fade-in 0.4s ease-out',
+            'shake': 'shake 0.5s ease-in-out',
+            'confetti': 'confetti 1s ease-out forwards',
+          },
+          keyframes: {
+            'glow-pulse': {
+              '0%': { boxShadow: '0 0 20px rgba(255,45,135,0.3), 0 0 60px rgba(255,45,135,0.1)' },
+              '100%': { boxShadow: '0 0 30px rgba(168,85,247,0.4), 0 0 80px rgba(168,85,247,0.15)' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            'slide-up': {
+              '0%': { opacity: '0', transform: 'translateY(40px) scale(0.96)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            'shake': {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '20%': { transform: 'translateX(-8px)' },
+              '40%': { transform: 'translateX(8px)' },
+              '60%': { transform: 'translateX(-4px)' },
+              '80%': { transform: 'translateX(4px)' },
+            },
+            'confetti': {
+              '0%': { transform: 'translateY(0) rotate(0deg)', opacity: '1' },
+              '100%': { transform: 'translateY(-600px) rotate(720deg)', opacity: '0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-blob-1 {
+      width: 500px;
+      height: 500px;
+      background: #ff2d87;
+      top: -10%;
+      left: -10%;
+    }
+
+    .bg-blob-2 {
+      width: 400px;
+      height: 400px;
+      background: #a855f7;
+      bottom: -5%;
+      right: -5%;
+    }
+
+    .bg-blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #38bdf8;
+      top: 50%;
+      left: 60%;
+    }
+
+    /* Section transitions */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: flex;
+      animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom radio card styling */
+    .choice-input {
+      display: none;
+    }
+
+    .choice-card {
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, transparent, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: background 0.3s;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(255, 45, 135, 0.2);
+    }
+
+    .choice-card:hover::before {
+      background: linear-gradient(135deg, #ff2d87, #a855f7);
+    }
+
+    .choice-input:checked+.choice-card {
+      background: linear-gradient(135deg, rgba(255, 45, 135, 0.15), rgba(168, 85, 247, 0.15));
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 45, 135, 0.25);
+    }
+
+    .choice-input:checked+.choice-card::before {
+      background: linear-gradient(135deg, #ff2d87, #a855f7);
+    }
+
+    .choice-input:checked+.choice-card .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Neon button */
+    .btn-neon {
+      background: linear-gradient(135deg, #ff2d87, #a855f7);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-neon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(255, 45, 135, 0.35);
+    }
+
+    .btn-neon:hover::after {
+      opacity: 1;
+    }
+
+    .btn-neon span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Progress bar */
+    .progress-fill {
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      background: linear-gradient(90deg, #ff2d87, #a855f7, #38bdf8);
+      background-size: 200% 100%;
+      animation: gradient-move 3s linear infinite;
+    }
+
+    @keyframes gradient-move {
+      0% {
+        background-position: 0% 0%;
+      }
+
+      100% {
+        background-position: 200% 0%;
+      }
+    }
+
+    /* Glowing text */
+    .text-glow {
+      text-shadow: 0 0 20px rgba(255, 45, 135, 0.5), 0 0 60px rgba(255, 45, 135, 0.2);
+    }
+
+    /* Input styling */
+    .input-styled {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    .input-styled:focus {
+      border-color: #ff2d87;
+      box-shadow: 0 0 20px rgba(255, 45, 135, 0.15);
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Emoji floating particles */
+    .emoji-particle {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 100;
+      animation: confetti 2s ease-out forwards;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ff2d87, #a855f7);
+      border-radius: 3px;
+    }
+
+    /* Select dropdown styling */
+    select option {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-200 antialiased">
+
+  <!-- Ambient blobs -->
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+
+  <!-- ========== MAIN FORM (wraps everything) ========== -->
+  <form id="quizForm" action="https://api.web3forms.com/submit" method="POST" class="relative z-10 min-h-screen">
+    <input type="hidden" name="access_key" value="67391521-c1ef-4e59-96ba-cbe4e746c039" />
+    <input type="hidden" name="subject" value="Ny match från Raggapå2lång! 🍻" />
+    <input type="hidden" name="from_name" value="Raggapå2lång" />
+
+    <!-- Hidden fields for quiz answers (populated by JS) -->
+    <input type="hidden" name="Kön" id="hidden-kon" />
+    <input type="hidden" name="Läggning" id="hidden-laggning" />
+    <input type="hidden" name="Ålder" id="hidden-alder" />
+    <input type="hidden" name="Hårfärg" id="hidden-harfarg" />
+    <input type="hidden" name="Drink på första dejten" id="hidden-drink" />
+    <input type="hidden" name="Favoritbar på Lången" id="hidden-bar" />
+    <input type="hidden" name="Stanna ute en tisdag" id="hidden-tisdag" />
+    <input type="hidden" name="Dealbreaker" id="hidden-dealbreaker" />
+    <input type="hidden" name="Tre ord" id="hidden-treord" />
+    <input type="hidden" name="Sämsta egenskap" id="hidden-samsta" />
+
+    <!-- ========== PROGRESS BAR (hidden on welcome) ========== -->
+    <div id="progressContainer" class="fixed top-0 left-0 w-full z-50 hidden">
+      <div class="h-1 bg-white/5">
+        <div id="progressBar" class="progress-fill h-full w-0 rounded-r-full"></div>
+      </div>
+      <div class="flex justify-between items-center px-4 py-2 bg-darker/80 backdrop-blur-sm">
+        <button type="button" id="backBtn" onclick="prevStep()"
+          class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Tillbaka
+        </button>
+        <span id="stepIndicator" class="text-xs text-slate-500 font-medium tracking-wider uppercase"></span>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--              SECTION 0: WELCOME                -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-welcome" class="section active flex-col items-center justify-center min-h-screen px-4 py-12">
+      <div class="max-w-lg mx-auto text-center">
+        <!-- Floating emoji -->
+        <div class="text-6xl mb-6 animate-float">🍻</div>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4 text-glow">
+          Dejta en bartender<br />på 2'lång
+        </h1>
+
+        <p class="text-slate-400 text-lg sm:text-xl leading-relaxed mb-3 max-w-md mx-auto">
+          Svara på några snabba frågor och se om du matchar med bartendern bakom disken på Andra Långgatan.
+        </p>
+        <p class="text-slate-500 text-sm mb-10">
+          🥂 Det tar ungefär 2 minuter — ungefär som att beställa en öl!
+        </p>
+
+        <button type="button" onclick="startQuiz()"
+          class="btn-neon text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-xl animate-glow-pulse">
+          <span class="flex items-center gap-2">
+            Starta enkäten
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--             QUESTION 1: KÖN                    -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-1" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 1 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Hur identifierar du dig? 🌈</h2>
+        <div class="grid gap-3" id="q1-options">
+          <label>
+            <input type="radio" name="q_kon" value="Man" class="choice-input" onchange="selectChoice('kon','Man')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">👨</span>
+              <span class="font-semibold text-lg">Man</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_kon" value="Kvinna" class="choice-input"
+              onchange="selectChoice('kon','Kvinna')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">👩</span>
+              <span class="font-semibold text-lg">Kvinna</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_kon" value="Annat" class="choice-input" onchange="selectChoice('kon','Annat')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🌟</span>
+              <span class="font-semibold text-lg">Annat / Vill ej ange</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--           QUESTION 2: LÄGGNING                 -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-2" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 2 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Vad är din läggning? 💕</h2>
+        <div class="grid gap-3">
+          <label>
+            <input type="radio" name="q_laggning" value="Hetero" class="choice-input"
+              onchange="selectChoice('laggning','Hetero')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">💑</span>
+              <span class="font-semibold text-lg">Hetero</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_laggning" value="Homo" class="choice-input"
+              onchange="selectChoice('laggning','Homo')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🏳️‍🌈</span>
+              <span class="font-semibold text-lg">Homo</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_laggning" value="Bi" class="choice-input"
+              onchange="selectChoice('laggning','Bi')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">💜</span>
+              <span class="font-semibold text-lg">Bi</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_laggning" value="Annat" class="choice-input"
+              onchange="selectChoice('laggning','Annat')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">✨</span>
+              <span class="font-semibold text-lg">Annat / Vill ej ange</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--            QUESTION 3: ÅLDER                   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-3" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 3 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Hur gammal är du? 🎂</h2>
+        <p class="text-slate-400 mb-8">Vi lovar att inte döma. Om du inte är under 18 — då kör vi alkfritt.</p>
+        <div class="flex flex-col items-center gap-6">
+          <input type="number" id="input-alder" min="18" max="99" placeholder="25"
+            class="input-styled w-32 text-center text-4xl font-bold text-white rounded-2xl py-4 px-6" />
+          <button type="button" onclick="submitAge()" class="btn-neon text-white font-bold px-8 py-3 rounded-xl">
+            <span>Nästa →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--           QUESTION 4: HÅRFÄRG                  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-4" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 4 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Vilken hårfärg har du? 💇</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <label>
+            <input type="radio" name="q_harfarg" value="Blond" class="choice-input"
+              onchange="selectChoice('harfarg','Blond')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">👱</span>
+              <span class="font-semibold">Blond</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_harfarg" value="Brunett" class="choice-input"
+              onchange="selectChoice('harfarg','Brunett')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">🧑‍🦱</span>
+              <span class="font-semibold">Brunett</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_harfarg" value="Rödhårig" class="choice-input"
+              onchange="selectChoice('harfarg','Rödhårig')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">👩‍🦰</span>
+              <span class="font-semibold">Rödhårig</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_harfarg" value="Svart" class="choice-input"
+              onchange="selectChoice('harfarg','Svart')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">🧑‍🦳</span>
+              <span class="font-semibold">Svart</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_harfarg" value="Färgat" class="choice-input"
+              onchange="selectChoice('harfarg','Färgat')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">🦄</span>
+              <span class="font-semibold">Färgat</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_harfarg" value="Kal" class="choice-input"
+              onchange="selectChoice('harfarg','Kal')">
+            <div
+              class="choice-card bg-white/5 rounded-2xl p-5 flex flex-col items-center gap-2 border border-white/5 text-center">
+              <span class="text-3xl">🧑‍🦲</span>
+              <span class="font-semibold">Kal</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--        QUESTION 5: DRINK PÅ FÖRSTA DEJT        -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-5" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 5 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Vad hade du helst druckit på en första dejt? 🍹</h2>
+        <div class="grid gap-3">
+          <label>
+            <input type="radio" name="q_drink" value="Kaffe" class="choice-input"
+              onchange="selectChoice('drink','Kaffe')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">☕</span>
+              <span class="font-semibold text-lg">Kaffe — safe men classy</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_drink" value="Öl" class="choice-input" onchange="selectChoice('drink','Öl')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🍺</span>
+              <span class="font-semibold text-lg">Öl — en kall stor stark</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_drink" value="Vin" class="choice-input" onchange="selectChoice('drink','Vin')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🍷</span>
+              <span class="font-semibold text-lg">Vin — ett glas naturvin kanske?</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_drink" value="Cocktail" class="choice-input"
+              onchange="selectChoice('drink','Cocktail')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🍸</span>
+              <span class="font-semibold text-lg">Cocktail — shaker igång!</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_drink" value="Alkoholfritt" class="choice-input"
+              onchange="selectChoice('drink','Alkoholfritt')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🧃</span>
+              <span class="font-semibold text-lg">Alkoholfritt — nykter charm</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--       QUESTION 6: FAVORITBAR PÅ LÅNGEN         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-6" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 6 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Favoritbar på Lången? 🍻</h2>
+        <p class="text-slate-400 mb-8">Var brukar du hamna en lördagskväll?</p>
+        <select id="input-bar"
+          class="input-styled w-full text-lg text-white rounded-2xl py-4 px-5 appearance-none cursor-pointer"
+          onchange="selectBar(this.value)">
+          <option value="" disabled selected>Välj din favoritbar...</option>
+          <option value="Brygghuset">🍺 Brygghuset</option>
+          <option value="Dirty Records">🎵 Dirty Records</option>
+          <option value="Soho Beer House">🍻 Soho Beer House</option>
+          <option value="Down Under">🦘 Down Under</option>
+          <option value="The Northern Quarter">🇬🇧 The Northern Quarter</option>
+          <option value="Street Life">🍔 Street Life</option>
+          <option value="Cello Bar">🎻 Cello Bar</option>
+          <option value="9:ans">🍺 9:ans</option>
+          <option value="Dansken">🇩🇰 Dansken</option>
+          <option value="Göteburgare Vegan">🌱 Göteburgare Vegan</option>
+          <option value="Mini Baren">🍾 Mini Baren</option>
+          <option value="Ölstugan Tullen">🏠 Ölstugan Tullen</option>
+          <option value="Bongo">🍸 Bongo</option>
+          <option value="Republik">🚩 Republik</option>
+          <option value="Bivac">⛺ Bivac</option>
+          <option value="Bar Solo">🎤 Bar Solo</option>
+          <option value="Holy Moly">🌮 Holy Moly</option>
+          <option value="Sejdeln">🍺 Sejdeln</option>
+          <option value="Kellys">🎸 Kellys</option>
+          <option value="King's Head">👑 King's Head</option>
+          <option value="Queen's Head">👸 Queen's Head</option>
+          <option value="The Abyss">🤘 The Abyss</option>
+          <option value="Hops">🍻 Hops</option>
+          <option value="2lång">🏆 2'lång, såklart!</option>
+          <option value="Jag vet inte, jag är ny här">🗺️ Jag vet inte, jag är ny här!</option>
+        </select>
+        <div class="mt-6 flex justify-center">
+          <button type="button" id="barNextBtn" onclick="confirmBar()"
+            class="btn-neon text-white font-bold px-8 py-3 rounded-xl opacity-50 pointer-events-none transition-opacity"
+            disabled>
+            <span>Nästa →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--     QUESTION 7: STANNA UTE EN TISDAG           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-7" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 7 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Hur sent kan du stanna ute en tisdagskväll? 🌙</h2>
+        <div class="grid gap-3">
+          <label>
+            <input type="radio" name="q_tisdag" value="22:00 senast" class="choice-input"
+              onchange="selectChoice('tisdag','22:00 senast')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">😴</span>
+              <span class="font-semibold text-lg">22:00 senast, jag har ansvar</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_tisdag" value="Midnatt" class="choice-input"
+              onchange="selectChoice('tisdag','Midnatt')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🕛</span>
+              <span class="font-semibold text-lg">Midnatt — lagom vuxen</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_tisdag" value="02:00" class="choice-input"
+              onchange="selectChoice('tisdag','02:00')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🌃</span>
+              <span class="font-semibold text-lg">02:00 — det är ju bara tisdag</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_tisdag" value="Tills baren stänger" class="choice-input"
+              onchange="selectChoice('tisdag','Tills baren stänger')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🔥</span>
+              <span class="font-semibold text-lg">Tills baren stänger, YOLO</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--        QUESTION 8: DEALBREAKER                 -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-8" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 8 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Vad är din dealbreaker på en dejt? 🚩</h2>
+        <div class="grid gap-3">
+          <label>
+            <input type="radio" name="q_dealbreaker" value="Kollar telefonen hela tiden" class="choice-input"
+              onchange="selectChoice('dealbreaker','Kollar telefonen hela tiden')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">📱</span>
+              <span class="font-semibold text-lg">Kollar telefonen hela tiden</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_dealbreaker" value="Pratar bara om sig själv" class="choice-input"
+              onchange="selectChoice('dealbreaker','Pratar bara om sig själv')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🗣️</span>
+              <span class="font-semibold text-lg">Pratar bara om sig själv</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_dealbreaker" value="Beställer ljummen lager" class="choice-input"
+              onchange="selectChoice('dealbreaker','Beställer ljummen lager')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">🤢</span>
+              <span class="font-semibold text-lg">Beställer ljummen lager</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_dealbreaker" value="Ingen humor alls" class="choice-input"
+              onchange="selectChoice('dealbreaker','Ingen humor alls')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">😐</span>
+              <span class="font-semibold text-lg">Ingen humor alls</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="q_dealbreaker" value="Är elak mot personalen" class="choice-input"
+              onchange="selectChoice('dealbreaker','Är elak mot personalen')">
+            <div class="choice-card bg-white/5 rounded-2xl p-5 flex items-center gap-4 border border-white/5">
+              <span class="text-2xl">😤</span>
+              <span class="font-semibold text-lg">Är elak mot personalen</span>
+              <span
+                class="check-icon ml-auto opacity-0 transform scale-0 transition-all text-neon-pink text-xl">✓</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--       QUESTION 9: TRE ORD                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-9" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 9 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Beskriv dig själv med tre ord ✍️</h2>
+        <p class="text-slate-400 mb-8">Tänk inte för mycket. Det första som dyker upp!</p>
+        <textarea id="input-treord" rows="3" maxlength="100" placeholder="T.ex. nyfiken, hungrig, nattmänniska"
+          class="input-styled w-full text-lg text-white rounded-2xl py-4 px-5 resize-none"></textarea>
+        <div class="mt-6 flex justify-center">
+          <button type="button" onclick="submitText('treord','input-treord')"
+            class="btn-neon text-white font-bold px-8 py-3 rounded-xl">
+            <span>Nästa →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--     QUESTION 10: SÄMSTA EGENSKAP               -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-10" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <p class="text-neon-pink font-semibold text-sm tracking-wider uppercase mb-2">Fråga 10 av 10</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Vad är din absolut sämsta egenskap? 😈</h2>
+        <p class="text-slate-400 mb-8">Alla har en. Var ärlig — det är charmigt.</p>
+        <textarea id="input-samsta" rows="3" maxlength="200" placeholder="T.ex. jag äter alltid av andras tallrik..."
+          class="input-styled w-full text-lg text-white rounded-2xl py-4 px-5 resize-none"></textarea>
+        <div class="mt-6 flex justify-center">
+          <button type="button" onclick="submitText('samsta','input-samsta')"
+            class="btn-neon text-white font-bold px-8 py-3 rounded-xl">
+            <span>Nästa →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--            CONTACT / FINAL SECTION             -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-contact" class="section flex-col items-center justify-center min-h-screen px-4 py-20">
+      <div class="max-w-lg mx-auto w-full">
+        <div class="text-center mb-10">
+          <div class="text-5xl mb-4">🎉</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Snyggt jobbat!</h2>
+          <p class="text-slate-400 text-lg">Nu vill vi bara veta vem du är så bartendern kan nå dig.</p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Name -->
+          <div>
+            <label for="contact-name" class="block text-sm font-medium text-slate-400 mb-2">Namn *</label>
+            <input type="text" id="contact-name" name="Namn" required placeholder="Ditt namn"
+              class="input-styled w-full text-lg text-white rounded-xl py-3 px-5" />
+          </div>
+
+          <!-- Telefonnummer -->
+          <div>
+            <label for="contact-phone" class="block text-sm font-medium text-slate-400 mb-2">Telefonnummer *</label>
+            <input type="tel" id="contact-phone" name="Telefonnummer" required placeholder="07X-XXX XX XX"
+              class="input-styled w-full text-lg text-white rounded-xl py-3 px-5" />
+          </div>
+
+          <!-- Greeting -->
+          <div>
+            <label for="contact-greeting" class="block text-sm font-medium text-slate-400 mb-2">Hälsning till bartendern
+              💌</label>
+            <textarea id="contact-greeting" name="Hälsning" rows="3" maxlength="300"
+              placeholder="Skriv något charmigt..."
+              class="input-styled w-full text-lg text-white rounded-xl py-3 px-5 resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+          <button type="submit" id="submitBtn"
+            class="btn-neon text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-xl w-full sm:w-auto">
+            <span class="flex items-center justify-center gap-2">
+              Skicka till bartendern 🍸
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <p class="text-slate-600 text-xs text-center mt-6">
+          Dina svar behandlas med kärlek och respekt. ❤️
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--              THANK YOU SCREEN                  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="section-thanks"
+      class="section flex-col items-center justify-center min-h-screen px-4 py-12 relative z-10">
+      <div class="max-w-lg mx-auto text-center">
+        <div class="text-7xl mb-6 animate-float">🍻</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4 text-glow">Tack för din tid!</h2>
+        <p class="text-slate-400 text-lg leading-relaxed mb-3">
+          Dina svar har skickats till bartendern. Om det blir en match hör vi av oss!
+        </p>
+        <p class="text-slate-500 text-sm mb-8">Hoppas vi ses på Andra Lång snart! 🥂</p>
+        <button type="button" onclick="location.reload()" class="btn-neon text-white font-bold px-8 py-3 rounded-xl">
+          <span>Gör om enkäten ↻</span>
+        </button>
+      </div>
+    </section>
+
+  </form>
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--                  JAVASCRIPT                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <script>
+    // ── State ───────────────────────────────────────
+    const TOTAL_QUESTIONS = 10;
+    let currentStep = 0; // 0 = welcome, 1-10 = questions, 11 = contact
+    const answers = {};
+
+    // ── Elements ────────────────────────────────────
+    const progressContainer = document.getElementById( 'progressContainer' );
+    const progressBar = document.getElementById( 'progressBar' );
+    const stepIndicator = document.getElementById( 'stepIndicator' );
+    const backBtn = document.getElementById( 'backBtn' );
+
+    // ── Navigation helpers ──────────────────────────
+    function getAllSections() {
+      return [
+        'section-welcome',
+        'section-1', 'section-2', 'section-3', 'section-4', 'section-5',
+        'section-6', 'section-7', 'section-8', 'section-9', 'section-10',
+        'section-contact',
+        'section-thanks',
+      ];
+    }
+
+    function showSection( id ) {
+      getAllSections().forEach( sId => {
+        const el = document.getElementById( sId );
+        if ( el ) el.classList.remove( 'active' );
+      } );
+      const target = document.getElementById( id );
+      if ( target ) {
+        target.classList.add( 'active' );
+        window.scrollTo( 0, 0 );
+        setTimeout( () => {
+          window.scrollTo( 0, 0 );
+        }, 50 );
+      }
+    }
+
+    function updateProgress() {
+      if ( currentStep === 0 ) {
+        progressContainer.classList.add( 'hidden' );
+        return;
+      }
+      progressContainer.classList.remove( 'hidden' );
+
+      const pct = currentStep <= TOTAL_QUESTIONS
+        ? ( currentStep / ( TOTAL_QUESTIONS + 1 ) ) * 100
+        : 100;
+      progressBar.style.width = pct + '%';
+
+      if ( currentStep <= TOTAL_QUESTIONS ) {
+        stepIndicator.textContent = `Fråga ${currentStep} av ${TOTAL_QUESTIONS}`;
+      } else {
+        stepIndicator.textContent = 'Kontaktuppgifter';
+      }
+
+      backBtn.style.visibility = currentStep > 1 ? 'visible' : 'hidden';
+    }
+
+    function goToStep( step ) {
+      currentStep = step;
+      updateProgress();
+
+      if ( step === 0 ) {
+        showSection( 'section-welcome' );
+      } else if ( step <= TOTAL_QUESTIONS ) {
+        showSection( 'section-' + step );
+      } else {
+        showSection( 'section-contact' );
+      }
+    }
+
+    function nextStep() {
+      goToStep( currentStep + 1 );
+    }
+
+    function prevStep() {
+      if ( currentStep > 1 ) {
+        goToStep( currentStep - 1 );
+      }
+    }
+
+    // ── Quiz start ──────────────────────────────────
+    function startQuiz() {
+      spawnEmojis( [ '🍺', '🍷', '🍸', '🍻', '❤️', '🔥' ], 8 );
+      goToStep( 1 );
+    }
+
+    // ── Choice selection (radio-based questions) ────
+    function selectChoice( key, value ) {
+      answers[ key ] = value;
+      document.getElementById( 'hidden-' + key ).value = value;
+
+      // Auto-advance after short delay
+      setTimeout( () => nextStep(), 400 );
+    }
+
+    // ── Age submission ──────────────────────────────
+    function submitAge() {
+      const input = document.getElementById( 'input-alder' );
+      const age = parseInt( input.value );
+      if ( !age || age < 18 || age > 99 ) {
+        input.classList.add( 'animate-shake' );
+        setTimeout( () => input.classList.remove( 'animate-shake' ), 500 );
+        return;
+      }
+      answers.alder = age;
+      document.getElementById( 'hidden-alder' ).value = age;
+      nextStep();
+    }
+
+    // ── Bar selection ───────────────────────────────
+    function selectBar( value ) {
+      if ( value ) {
+        answers.bar = value;
+        document.getElementById( 'hidden-bar' ).value = value;
+        const btn = document.getElementById( 'barNextBtn' );
+        btn.classList.remove( 'opacity-50', 'pointer-events-none' );
+        btn.disabled = false;
+      }
+    }
+
+    function confirmBar() {
+      if ( answers.bar ) nextStep();
+    }
+
+    // ── Freetext submission ─────────────────────────
+    function submitText( key, inputId ) {
+      const input = document.getElementById( inputId );
+      const val = input.value.trim();
+      if ( !val ) {
+        input.classList.add( 'animate-shake' );
+        setTimeout( () => input.classList.remove( 'animate-shake' ), 500 );
+        return;
+      }
+      answers[ key ] = val;
+      document.getElementById( 'hidden-' + key ).value = val;
+      nextStep();
+    }
+
+    // ── Form submission ─────────────────────────────
+    const form = document.getElementById( 'quizForm' );
+    form.addEventListener( 'submit', async function ( e ) {
+      e.preventDefault();
+
+      const nameEl = document.getElementById( 'contact-name' );
+      const phoneEl = document.getElementById( 'contact-phone' );
+
+      if ( !nameEl.value.trim() || !phoneEl.value.trim() ) {
+        if ( !nameEl.value.trim() ) {
+          nameEl.classList.add( 'animate-shake' );
+          setTimeout( () => nameEl.classList.remove( 'animate-shake' ), 500 );
+        }
+        if ( !phoneEl.value.trim() ) {
+          phoneEl.classList.add( 'animate-shake' );
+          setTimeout( () => phoneEl.classList.remove( 'animate-shake' ), 500 );
+        }
+        return;
+      }
+
+      const submitBtn = document.getElementById( 'submitBtn' );
+      submitBtn.disabled = true;
+      submitBtn.querySelector( 'span' ).innerHTML = `
+        <svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        Skickar...
+      `;
+
+      try {
+        const formData = new FormData( form );
+        const response = await fetch( 'https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        } );
+
+        if ( response.ok ) {
+          progressContainer.classList.add( 'hidden' );
+          showSection( 'section-thanks' );
+          spawnEmojis( [ '💘', '🎉', '🥂', '❤️', '✨', '🍾', '🔥', '💕' ], 20 );
+        } else {
+          throw new Error( 'Submission failed' );
+        }
+      } catch ( err ) {
+        submitBtn.disabled = false;
+        submitBtn.querySelector( 'span' ).innerHTML = `
+          Skicka till bartendern 🍸
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        `;
+        alert( 'Något gick fel! Försök igen.' );
+      }
+    } );
+
+    // ── Emoji particle effects ──────────────────────
+    function spawnEmojis( emojis, count ) {
+      for ( let i = 0; i < count; i++ ) {
+        const emoji = document.createElement( 'div' );
+        emoji.className = 'emoji-particle';
+        emoji.textContent = emojis[ Math.floor( Math.random() * emojis.length ) ];
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.bottom = '-20px';
+        emoji.style.animationDuration = ( 1.5 + Math.random() * 1.5 ) + 's';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        document.body.appendChild( emoji );
+        setTimeout( () => emoji.remove(), 3000 );
+      }
+    }
+
+    // ── Keyboard support ────────────────────────────
+    document.addEventListener( 'keydown', function ( e ) {
+      if ( e.key === 'Enter' && currentStep === 3 ) {
+        submitAge();
+      }
+    } );
+
+    // Convert choice inputs onchange to click listeners for back navigation robustness
+    document.addEventListener( 'DOMContentLoaded', () => {
+      document.querySelectorAll( '.choice-input' ).forEach( input => {
+        const onchangeAttr = input.getAttribute( 'onchange' );
+        if ( onchangeAttr && onchangeAttr.includes( 'selectChoice' ) ) {
+          input.removeAttribute( 'onchange' );
+          input.addEventListener( 'click', () => {
+            const match = onchangeAttr.match( /selectChoice\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*\)/ );
+            if ( match ) {
+              selectChoice( match[ 1 ], match[ 2 ] );
+            }
+          } );
+        }
+      } );
+    } );
+  </script>
+
+</body>
+
+</html>
